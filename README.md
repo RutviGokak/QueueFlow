@@ -1,5 +1,13 @@
 # QueueFlow – Smart Queue Management System
 
+![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white)
+![WebSockets](https://img.shields.io/badge/WebSockets-Realtime-2E7D32)
+![GitHub](https://img.shields.io/badge/GitHub-Public_Repository-181717?logo=github&logoColor=white)
+
+
 A full-stack digital queue management system that helps businesses manage customer queues, reduce physical waiting and provide real-time service updates.
 
 QueueFlow provides two interfaces:
