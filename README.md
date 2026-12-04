@@ -69,40 +69,68 @@ Customers can generate a token for their selected service and monitor their queu
 | Testing | Pytest, HTTPX |
 | Version control | Git and GitHub |
 
+
 ## System Architecture
 
-```text
-                 CUSTOMER
-                    |
-                    v
-             Customer Portal
-                 React
-                    |
-             REST API / WebSocket
-                    |
-                    v
-              FastAPI Backend
-                    |
-          -----------------------
-          |         |           |
-          v         v           v
-       Tokens    Services    Queue Logic
-          |         |           |
-          -----------------------
-                    |
-                    v
-                SQLite
-                    |
-                    v
-             Admin Dashboard
-                 React
-                    |
-          -----------------------
-          |          |          |
-          v          v          v
-       Overview    Queue     Analytics
-                   Manage
+QueueFlow uses a full-stack architecture with a React frontend, FastAPI backend and SQLite database. REST APIs handle application requests, while WebSockets deliver real-time queue updates.
+
+```mermaid
+flowchart TB
+
+    subgraph USERS["APPLICATION USERS"]
+        direction LR
+        ADMIN["Administrator"]
+        CUSTOMER["Customer"]
+    end
+
+    subgraph FRONTEND["REACT FRONTEND - VITE"]
+        direction LR
+        DASH["Admin Dashboard"]
+        PORTAL["Customer Portal"]
+    end
+
+    subgraph BACKEND["PYTHON FASTAPI BACKEND"]
+        direction TB
+
+        subgraph CORE["CORE APPLICATION SERVICES"]
+            direction LR
+            API["REST API Routes"]
+            QUEUE["Queue and Token Logic"]
+            DBL["Database Layer"]
+        end
+
+        subgraph REALTIME["REAL-TIME COMMUNICATION"]
+            direction LR
+            WS["WebSocket Endpoint"]
+            CM["Connection Manager"]
+        end
+
+        API --> QUEUE
+        QUEUE --> DBL
+        QUEUE -->|"Queue Events"| CM
+        WS <--> CM
+    end
+
+    subgraph DATABASE["SQLITE DATABASE"]
+        direction LR
+        TOKENS[("Tokens Table")]
+        SERVICES[("Services Table")]
+    end
+
+    ADMIN --> DASH
+    CUSTOMER --> PORTAL
+
+    DASH <-->|"HTTP / JSON"| API
+    PORTAL <-->|"HTTP / JSON"| API
+
+    DBL --> TOKENS
+    DBL --> SERVICES
+
+    PORTAL <-->|"WebSocket Updates"| WS
 ```
+
+See [detailed system architecture](docs/architecture.md) for component responsibilities and communication flows.
+
 
 ## Project Structure
 
