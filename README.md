@@ -1,5 +1,7 @@
 # QueueFlow – Smart Queue Management System
 
+![QueueFlow Banner](docs/images/queueflow-banner.png)
+
 ![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)
