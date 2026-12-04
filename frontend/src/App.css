@@ -1,0 +1,482 @@
+
+/* =========================================
+   QUEUEFLOW - APPLICATION LAYOUT
+========================================= */
+
+.qf-app {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--color-cream);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.qf-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  min-height: 100vh;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding: 28px 18px 20px;
+}
+
+.qf-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  margin-bottom: 58px;
+}
+
+.qf-brand-mark {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-green);
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.qf-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.qf-brand-name {
+  color: white;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.qf-brand-caption {
+  color: #B8C8D9;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+}
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+.qf-sidebar-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.qf-sidebar-label {
+  padding: 0 12px;
+  margin-bottom: 14px;
+  color: #A8B9CB;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.qf-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qf-nav-item {
+  width: 100%;
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #D3DDE7;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.qf-nav-item svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.qf-nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.qf-nav-item.active {
+  background: var(--color-green);
+  color: white;
+  font-weight: 700;
+}
+
+.qf-nav-item.active svg {
+  opacity: 1;
+}
+
+/* =========================================
+   SIDEBAR FOOTER
+========================================= */
+
+.qf-sidebar-bottom {
+  margin-top: auto;
+}
+
+.qf-admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 17px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.qf-profile-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-mint);
+  color: var(--color-navy);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.qf-profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.qf-profile-details strong {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.qf-profile-details span {
+  color: #B8C8D9;
+  font-size: 10px;
+}
+
+.qf-sidebar-version {
+  display: block;
+  padding: 5px 8px 0;
+  color: #91A5BA;
+  font-size: 10px;
+}
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
+
+.qf-main {
+  width: calc(100% - var(--sidebar-width));
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.qf-header {
+  height: var(--header-height);
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 38px;
+  background: var(--color-cream);
+  border-bottom: 1px solid rgba(11, 37, 69, 0.09);
+}
+
+.qf-header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.qf-header-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.qf-header h1 {
+  color: var(--color-navy);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.qf-header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.qf-system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.qf-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-green);
+}
+
+.qf-notification-button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: white;
+  color: var(--color-navy);
+  transition: background 0.2s ease;
+}
+
+.qf-notification-button:hover {
+  background: var(--color-mint);
+}
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.qf-page-content {
+  flex: 1;
+  padding: 32px 38px;
+}
+
+.qf-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 27px;
+}
+
+.qf-page-subtitle {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+/* =========================================
+   TEMPORARY PAGE PLACEHOLDER
+========================================= */
+
+.qf-page-placeholder {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.qf-placeholder-mark {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  background: var(--color-mint);
+  color: var(--color-green);
+}
+
+.qf-page-placeholder h2 {
+  margin-bottom: 8px;
+  color: var(--color-navy);
+  font-size: 20px;
+}
+
+.qf-page-placeholder p {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.qf-placeholder-note {
+  margin-top: 15px;
+  color: var(--color-green);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+.qf-mobile-menu,
+.qf-mobile-close {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+.qf-mobile-overlay {
+  display: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .qf-header {
+    padding: 0 25px;
+  }
+
+  .qf-page-content {
+    padding: 28px 25px;
+  }
+
+  .qf-brand {
+    margin-bottom: 42px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  .qf-sidebar {
+    width: 260px;
+    min-width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: none;
+  }
+
+  .qf-sidebar.qf-sidebar-open {
+    transform: translateX(0);
+    box-shadow: 10px 0 30px rgba(11, 37, 69, 0.15);
+  }
+
+  .qf-mobile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: block;
+    border: 0;
+    background: rgba(11, 37, 69, 0.38);
+  }
+
+  .qf-mobile-menu {
+    display: grid;
+    place-items: center;
+  }
+
+  .qf-mobile-close {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    color: white;
+  }
+
+  .qf-main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .qf-header {
+    height: 70px;
+    min-height: 70px;
+    padding: 0 18px;
+  }
+
+  .qf-header h1 {
+    font-size: 18px;
+  }
+
+  .qf-header-eyebrow {
+    font-size: 8px;
+  }
+
+  .qf-header-right {
+    gap: 10px;
+  }
+
+  .qf-system-status {
+    display: none;
+  }
+
+  .qf-page-content {
+    padding: 25px 18px;
+  }
+
+  .qf-page-subtitle {
+    font-size: 12px;
+  }
+
+  .qf-page-placeholder {
+    min-height: 300px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .qf-header {
+    padding: 0 12px;
+  }
+
+  .qf-header h1 {
+    font-size: 16px;
+  }
+
+  .qf-page-content {
+    padding: 20px 12px;
+  }
+
+  .qf-notification-button {
+    width: 34px;
+    height: 34px;
+  }
+}

@@ -1,0 +1,154 @@
+
+/* =========================================
+   QUEUEFLOW - GLOBAL DESIGN SYSTEM
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Official QueueFlow palette */
+  --color-navy: #0B2545;
+  --color-cream: #F8F6EE;
+  --color-green: #2E7D32;
+  --color-mint: #E8EDE3;
+
+  /* Supporting neutrals */
+  --color-white: #FFFFFF;
+  --color-text: #1F2937;
+  --color-muted: #667085;
+  --color-border: #E5E7EB;
+  --color-surface: #FFFFFF;
+
+  /* Status colors */
+  --color-waiting: #B7791F;
+  --color-serving: #245B8F;
+  --color-completed: #2E7D32;
+  --color-cancelled: #B42318;
+
+  /* Typography */
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color: var(--color-text);
+  background: var(--color-cream);
+
+  /* Layout */
+  --sidebar-width: 250px;
+  --header-height: 76px;
+
+  /* Common UI */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --shadow-card: 0 2px 12px rgba(11, 37, 69, 0.05);
+  --shadow-hover: 0 6px 20px rgba(11, 37, 69, 0.09);
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-cream);
+  color: var(--color-text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+p {
+  line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 3px solid rgba(46, 125, 50, 0.35);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-mint);
+  color: var(--color-navy);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8D0C4;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
